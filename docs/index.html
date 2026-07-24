@@ -9,108 +9,92 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f7f5;
+      --bg: #f5f7f3;
       --paper: #ffffff;
-      --ink: #1f2a24;
-      --muted: #5f6f67;
-      --line: #d9e2dc;
+      --ink: #1e2b23;
+      --muted: #617066;
+      --line: #dbe4db;
       --accent: #1f7a5c;
-      --accent-soft: #e7f3ee;
-      --warn: #b86a2b;
-      --warn-soft: #fbf1e8;
+      --accent-soft: #e6f3ec;
+      --rider: #2c5baf;
+      --rider-soft: #eaf1fc;
+      --edge: #c4d2c8;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "DM Sans", sans-serif; background: var(--bg); color: var(--ink); }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 48px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 30px 22px 44px; }
     .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-    h1 { margin: 10px 0 8px; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
-    .lead { margin: 0; color: var(--muted); max-width: 720px; font-size: 17px; line-height: 1.6; }
-    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .pill { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 13px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; margin-top: 28px; }
-    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-    .card h2 { margin: 0 0 6px; font-size: 18px; }
-    .card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-    .map { position: relative; height: 420px; background: linear-gradient(180deg, #fbfcfb, #f2f6f4); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .edge { position: absolute; height: 2px; background: #c8d7d1; transform-origin: 0 0; }
-    .edge-label { position: absolute; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #7b8a84; background: #fbfcfb; padding: 1px 4px; border-radius: 4px; }
-    .node { position: absolute; width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 2px solid #8ea79c; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; transform: translate(-50%, -50%); }
-    .node.rider { border-color: #2e5aac; color: #2e5aac; background: #edf3fb; width: 44px; height: 44px; }
-    .node.driver { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-    .node.pick { border-color: #1f7a5c; background: #1f7a5c; color: #fff; box-shadow: 0 0 0 5px rgba(31,122,92,0.12); }
-    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
+    h1 { margin: 8px 0 8px; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; }
+    .lead { margin: 0; color: var(--muted); max-width: 740px; font-size: 16px; line-height: 1.6; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .pill { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-top: 24px; align-items: start; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .card h2 { margin: 0 0 4px; font-size: 18px; }
+    .card .sub { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .map-wrap { background: linear-gradient(180deg, #fbfdfa, #f1f6f2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    svg { display: block; width: 100%; height: auto; }
+    .edge-line { stroke: var(--edge); stroke-width: 2; }
+    .edge-line.in-range { stroke: #9dc4b2; stroke-width: 2.5; }
+    .edge-line.on-path { stroke: var(--accent); stroke-width: 3.5; }
+    .edge-weight { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #73867a; }
+    .edge-weight rect { fill: #f7faf7; stroke: #e3ebe4; rx: 4; }
+    .zone-dot { fill: #ffffff; stroke: #96aa9d; stroke-width: 2; }
+    .zone-dot.in-range { fill: #f3faf6; stroke: var(--accent); }
+    .zone-dot.on-path { fill: var(--accent); stroke: var(--accent); }
+    .zone-dot.rider-dot { fill: var(--rider); stroke: var(--rider); }
+    .zone-label { font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink); }
+    .zone-label.light { fill: #ffffff; }
+    .zone-tag { font-family: "IBM Plex Mono", monospace; font-size: 9px; fill: var(--muted); }
+    .zone-node { cursor: pointer; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
-    th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+    th { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
     .num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
-    .rank { width: 28px; height: 28px; border-radius: 8px; background: #f0f4f2; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--muted); }
+    .rank { width: 26px; height: 26px; border-radius: 7px; background: #f0f4f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: var(--muted); }
     .rank.top { background: var(--accent); color: #fff; }
-    .status { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .status { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .status.pick { background: var(--accent-soft); color: var(--accent); }
-    .steps { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.8; font-size: 14px; }
+    .result { margin-top: 14px; padding: 12px 14px; background: var(--accent-soft); border: 1px solid #cfe5d8; border-radius: 10px; font-size: 13px; line-height: 1.6; }
+    .steps { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.85; font-size: 13px; }
     .steps strong { color: var(--ink); }
-    .result { margin-top: 16px; padding: 14px; background: var(--accent-soft); border: 1px solid #cfe5db; border-radius: 10px; font-size: 14px; }
-    .footer { margin-top: 20px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+    .mono { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+    .footer { margin-top: 18px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="eyebrow">Data structures and algorithms project</div>
     <h1>Ride Matching Engine</h1>
-    <p class="lead">A dispatch simulation that finds nearby drivers, computes travel time with Dijkstra's algorithm, and ranks candidates for pickup.</p>
+    <p class="lead">A dispatch simulation that finds nearby drivers by BFS, computes travel time with Dijkstra's algorithm, and ranks candidates with merge sort. Click any zone on the map to move the rider request.</p>
     <div class="meta">
-      <span class="pill">hash table lookups</span>
+      <span class="pill">hash table registry</span>
       <span class="pill">BFS zone search</span>
       <span class="pill">Dijkstra + min heap</span>
       <span class="pill">merge sort ranking</span>
+      <span class="pill">BST trip log</span>
     </div>
 
     <div class="grid">
       <div class="card">
         <h2>City graph</h2>
-        <p>Road network used by the demo. Edge labels are travel time in minutes.</p>
-        <div class="map" id="map">
-          <div class="edge" style="left:140px;top:110px;width:170px;transform:rotate(18deg);"></div>
-          <div class="edge-label" style="left:215px;top:118px;">4</div>
-          <div class="edge" style="left:302px;top:162px;width:150px;transform:rotate(35deg);"></div>
-          <div class="edge-label" style="left:360px;top:195px;">3</div>
-          <div class="edge" style="left:140px;top:110px;width:170px;transform:rotate(90deg);"></div>
-          <div class="edge-label" style="left:122px;top:185px;">6</div>
-          <div class="edge" style="left:140px;top:280px;width:175px;transform:rotate(-16deg);"></div>
-          <div class="edge-label" style="left:218px;top:248px;">4</div>
-          <div class="edge" style="left:310px;top:230px;width:120px;transform:rotate(-35deg);"></div>
-          <div class="edge-label" style="left:362px;top:210px;">2</div>
-          <div class="edge" style="left:425px;top:248px;width:155px;transform:rotate(18deg);"></div>
-          <div class="edge-label" style="left:495px;top:262px;">6</div>
-          <div class="edge" style="left:430px;top:248px;width:160px;transform:rotate(-72deg);"></div>
-          <div class="edge-label" style="left:470px;top:150px;">6</div>
-          <div class="edge" style="left:302px;top:162px;width:210px;transform:rotate(-18deg);"></div>
-          <div class="edge-label" style="left:395px;top:120px;">5</div>
-          <div class="edge" style="left:575px;top:295px;width:140px;transform:rotate(-58deg);"></div>
-          <div class="edge-label" style="left:630px;top:225px;">6</div>
-          <div class="edge" style="left:510px;top:98px;width:150px;transform:rotate(35deg);"></div>
-          <div class="edge-label" style="left:575px;top:128px;">5</div>
-
-          <div class="node rider" style="left:140px;top:110px;">A</div>
-          <div class="node driver" style="left:302px;top:162px;">B</div>
-          <div class="node" style="left:140px;top:280px;">C</div>
-          <div class="node driver pick" style="left:425px;top:248px;">D</div>
-          <div class="node" style="left:510px;top:98px;">E</div>
-          <div class="node driver" style="left:575px;top:295px;">F</div>
-          <div class="node" style="left:650px;top:175px;">G</div>
+        <p class="sub">Edge labels are road travel times in minutes. Selected rider zone: <strong id="rider-name">University</strong>.</p>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 720 430" role="img" aria-label="City road graph with zones and travel times"></svg>
         </div>
         <div class="legend">
-          <span><span class="dot" style="background:#2e5aac;"></span>Rider (zone A)</span>
-          <span><span class="dot" style="background:#1f7a5c;"></span>Available driver</span>
-          <span><span class="dot" style="background:#1f2a24;"></span>Selected driver</span>
+          <span><span class="dot" style="background:var(--rider);"></span>Rider zone</span>
+          <span><span class="dot" style="background:var(--accent);"></span>Shortest route</span>
+          <span><span class="dot" style="background:#ffffff;border:2px solid #96aa9d;"></span>Other zone</span>
         </div>
       </div>
 
       <div class="card">
         <h2>Dispatch result</h2>
-        <p>Drivers within 2 hops of zone A, ranked by shortest travel time.</p>
+        <p class="sub">Drivers within 2 hops of the rider, ranked by shortest travel time.</p>
         <table>
           <thead>
             <tr>
@@ -121,33 +105,9 @@
               <th>Status</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><span class="rank top">1</span></td>
-              <td>D-201 (Mina)</td>
-              <td>D</td>
-              <td class="num">7 min</td>
-              <td><span class="status pick">assigned</span></td>
-            </tr>
-            <tr>
-              <td><span class="rank">2</span></td>
-              <td>D-204 (Sam)</td>
-              <td>B</td>
-              <td class="num">9 min</td>
-              <td>available</td>
-            </tr>
-            <tr>
-              <td><span class="rank">3</span></td>
-              <td>D-219 (Jordan)</td>
-              <td>F</td>
-              <td class="num">13 min</td>
-              <td>available</td>
-            </tr>
-          </tbody>
+          <tbody id="ranking"></tbody>
         </table>
-        <div class="result">
-          <strong>Assigned:</strong> D-201 Mina. Route A -> B -> D. Trip logged with a timestamp key in the BST history.
-        </div>
+        <div class="result" id="result"></div>
       </div>
     </div>
 
@@ -164,16 +124,17 @@
       </div>
       <div class="card">
         <h2>Measured lookup cost</h2>
-        <p>Average lookup time from the benchmark script.</p>
+        <p class="sub">Values from <span class="mono">benchmark_results.csv</span> (average per operation).</p>
         <table>
           <thead>
-            <tr><th>Records</th><th class="num">Hash table</th><th class="num">BST search</th></tr>
+            <tr><th>Records</th><th class="num">Hash get</th><th class="num">BST search</th></tr>
           </thead>
           <tbody>
-            <tr><td>100</td><td class="num">0.001 ms</td><td class="num">0.003 ms</td></tr>
-            <tr><td>1,000</td><td class="num">0.001 ms</td><td class="num">0.015 ms</td></tr>
-            <tr><td>4,000</td><td class="num">0.001 ms</td><td class="num">0.068 ms</td></tr>
-            <tr><td>8,000</td><td class="num">0.001 ms</td><td class="num">0.150 ms</td></tr>
+            <tr><td>100</td><td class="num">0.68 us</td><td class="num">3.02 us</td></tr>
+            <tr><td>500</td><td class="num">0.69 us</td><td class="num">13.32 us</td></tr>
+            <tr><td>1,000</td><td class="num">0.69 us</td><td class="num">26.81 us</td></tr>
+            <tr><td>4,000</td><td class="num">0.58 us</td><td class="num">87.65 us</td></tr>
+            <tr><td>8,000</td><td class="num">0.78 us</td><td class="num">159.93 us</td></tr>
           </tbody>
         </table>
       </div>
@@ -184,5 +145,207 @@
       <div>Run locally with <code>python3 ride_match_demo.py</code></div>
     </div>
   </div>
+
+  <script>
+    const positions = {
+      "University":   [390, 80],
+      "Northside":    [580, 120],
+      "Midtown":      [220, 130],
+      "Eastgate":     [455, 235],
+      "Downtown":     [100, 255],
+      "Riverbend":    [640, 320],
+      "Southpark":    [330, 380],
+      "Harbourside":  [130, 380]
+    };
+
+    const roads = [
+      ["Downtown", "Midtown", 6],
+      ["Downtown", "Harbourside", 9],
+      ["Midtown", "University", 4],
+      ["Midtown", "Eastgate", 7],
+      ["University", "Northside", 5],
+      ["Eastgate", "Northside", 3],
+      ["Harbourside", "Southpark", 8],
+      ["Southpark", "Eastgate", 6],
+      ["Northside", "Riverbend", 10],
+      ["Eastgate", "Riverbend", 4]
+    ];
+
+    const drivers = [
+      ["D-101", "Midtown"],
+      ["D-102", "Harbourside"],
+      ["D-103", "Northside"],
+      ["D-104", "Eastgate"],
+      ["D-105", "Downtown"],
+      ["D-106", "Southpark"]
+    ];
+
+    function adjacency() {
+      const adj = {};
+      for (const zone of Object.keys(positions)) adj[zone] = [];
+      for (const [a, b, w] of roads) {
+        adj[a].push([b, w]);
+        adj[b].push([a, w]);
+      }
+      return adj;
+    }
+
+    function bfs(start, maxHops, adj) {
+      const visited = new Set([start]);
+      const queue = [[start, 0]];
+      const order = [];
+      while (queue.length) {
+        const [zone, depth] = queue.shift();
+        order.push([zone, depth]);
+        if (depth === maxHops) continue;
+        for (const [next] of adj[zone]) {
+          if (!visited.has(next)) {
+            visited.add(next);
+            queue.push([next, depth + 1]);
+          }
+        }
+      }
+      return order;
+    }
+
+    function dijkstra(source, adj) {
+      const dist = {};
+      const prev = {};
+      const visited = new Set();
+      for (const zone of Object.keys(adj)) dist[zone] = Infinity;
+      dist[source] = 0;
+      while (true) {
+        let best = null;
+        for (const zone of Object.keys(dist)) {
+          if (!visited.has(zone) && (best === null || dist[zone] < dist[best])) best = zone;
+        }
+        if (best === null || dist[best] === Infinity) break;
+        visited.add(best);
+        for (const [next, w] of adj[best]) {
+          if (dist[best] + w < dist[next]) {
+            dist[next] = dist[best] + w;
+            prev[next] = best;
+          }
+        }
+      }
+      return {dist, prev};
+    }
+
+    function buildPath(prev, target) {
+      const path = [];
+      let node = target;
+      while (node !== undefined && node !== null) {
+        path.push(node);
+        node = prev[node];
+      }
+      return path.reverse();
+    }
+
+    function el(name, attrs, text) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function drawMap(rider, inRange, path, bestZone) {
+      const svg = document.getElementById("map");
+      svg.innerHTML = "";
+      const pathEdges = new Set();
+      for (let i = 1; i < path.length; i++) {
+        pathEdges.add([path[i - 1], path[i]].sort().join("|"));
+      }
+      const rangeSet = new Set(inRange.map(([z]) => z));
+
+      for (const [a, b, w] of roads) {
+        const [x1, y1] = positions[a];
+        const [x2, y2] = positions[b];
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const ux = dx / len;
+        const uy = dy / len;
+        const pad = 20;
+        const key = [a, b].sort().join("|");
+        const cls = pathEdges.has(key) ? "edge-line on-path" : (rangeSet.has(a) && rangeSet.has(b) ? "edge-line in-range" : "edge-line");
+        svg.appendChild(el("line", {x1: x1 + ux * pad, y1: y1 + uy * pad, x2: x2 - ux * pad, y2: y2 - uy * pad, class: cls}));
+
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const group = el("g", {});
+        group.appendChild(el("rect", {x: mx - 11, y: my - 9, width: 22, height: 18}));
+        group.appendChild(el("text", {x: mx, y: my + 4, "text-anchor": "middle", class: "edge-weight"}, String(w)));
+        svg.appendChild(group);
+      }
+
+      for (const [zone, [x, y]] of Object.entries(positions)) {
+        const onPath = path.includes(zone);
+        const isRider = zone === rider;
+        let cls = "zone-dot";
+        if (isRider) cls = "zone-dot rider-dot";
+        else if (onPath) cls = "zone-dot on-path";
+        else if (rangeSet.has(zone)) cls = "zone-dot in-range";
+
+        const g = el("g", {class: "zone-node", "data-zone": zone});
+        g.appendChild(el("circle", {cx: x, cy: y, r: 21, class: cls}));
+        g.appendChild(el("text", {x: x, y: y + 4, "text-anchor": "middle", class: isRider || onPath ? "zone-label light" : "zone-label"}, zone[0]));
+        g.appendChild(el("text", {x: x, y: y + 35, "text-anchor": "middle", class: "zone-tag"}, zone));
+        if (zone === bestZone && !isRider) {
+          g.appendChild(el("circle", {cx: x, cy: y, r: 26, fill: "none", stroke: "#1f7a5c", "stroke-opacity": "0.25", "stroke-width": "3"}));
+        }
+        g.addEventListener("click", () => render(zone));
+        svg.appendChild(g);
+      }
+    }
+
+    function render(rider) {
+      const adj = adjacency();
+      const inRange = bfs(rider, 2, adj);
+      const rangeMap = new Map(inRange);
+      const {dist, prev} = dijkstra(rider, adj);
+
+      const candidates = [];
+      for (const [driverId, zone] of drivers) {
+        if (rangeMap.has(zone)) {
+          candidates.push({driverId, zone, eta: dist[zone], hops: rangeMap.get(zone)});
+        }
+      }
+      candidates.sort((a, b) => a.eta - b.eta || a.driverId.localeCompare(b.driverId));
+      const best = candidates[0];
+      const path = best ? buildPath(prev, best.zone) : [rider];
+
+      document.getElementById("rider-name").textContent = rider;
+      drawMap(rider, inRange, path, best ? best.zone : null);
+
+      const rows = document.getElementById("ranking");
+      rows.innerHTML = "";
+      candidates.forEach((c, index) => {
+        const tr = document.createElement("tr");
+        const rank = document.createElement("td");
+        rank.innerHTML = `<span class="rank ${index === 0 ? "top" : ""}">${index + 1}</span>`;
+        const id = document.createElement("td");
+        id.textContent = c.driverId;
+        const zone = document.createElement("td");
+        zone.textContent = c.zone;
+        const eta = document.createElement("td");
+        eta.className = "num";
+        eta.textContent = `${c.eta} min`;
+        const status = document.createElement("td");
+        if (index === 0) status.innerHTML = '<span class="status pick">assigned</span>';
+        else status.textContent = "available";
+        tr.append(rank, id, zone, eta, status);
+        rows.appendChild(tr);
+      });
+
+      const result = document.getElementById("result");
+      if (best) {
+        result.innerHTML = `<strong>Assigned:</strong> ${best.driverId} from ${best.zone}. Route ${path.join(" -> ")}. Total travel time ${best.eta} minutes.`;
+      } else {
+        result.textContent = "No available drivers within 2 hops of this zone.";
+      }
+    }
+
+    render("University");
+  </script>
 </body>
 </html>
