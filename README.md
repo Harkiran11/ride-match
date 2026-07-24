@@ -36,6 +36,12 @@ A single dispatch request runs through five stages:
 
 Measured with a benchmark script comparing hash table lookups against BST lookups from 100 to 8000 records: hash table stays flat around 1 microsecond per lookup, BST search grows to roughly 150 microseconds at 8000 records, which matches the theory.
 
+## Interactive demo
+
+`docs/index.html` renders the same road graph and computes dispatch results in the browser. Click any zone to move the rider request. The graph edges, weights, drivers, and ETA ranking match `ride_match_demo.py`, and the measured lookup table comes from `benchmark_results.csv`.
+
+To publish it on GitHub Pages, set Pages source to `main` and `/docs`. Locally, open `docs/index.html` in a browser.
+
 ## Running it
 
 Plain Python 3, no installs needed.
