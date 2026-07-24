@@ -4,6 +4,8 @@ A small ride matching and route optimization engine, the kind of dispatch logic 
 
 Built for a data structures and algorithms course project. Every core structure is implemented from scratch in plain Python, no `heapq`, no `dict` shortcuts standing in for the real mechanics, to actually show how each one works instead of calling a library.
 
+![Ride matching demo](docs/demo.jpg)
+
 ## What it does
 
 A single dispatch request runs through five stages:
