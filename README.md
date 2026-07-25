@@ -4,7 +4,16 @@ A small ride matching and route optimization engine, the kind of dispatch logic 
 
 Built for a data structures and algorithms course project. Every core structure is implemented from scratch in plain Python, no `heapq`, no `dict` shortcuts standing in for the real mechanics, to actually show how each one works instead of calling a library.
 
-![Ride matching demo](docs/demo.jpg)
+**[Live interactive demo](https://harkiran11.github.io/ride-match/)** | [Python source demo](#running-it)
+
+![Ride matching dispatch view](docs/demo.jpg)
+
+<details>
+<summary>Another rider zone (click to view)</summary>
+
+![Ride matching alternate zone](docs/demo-zone.jpg)
+
+</details>
 
 ## What it does
 
