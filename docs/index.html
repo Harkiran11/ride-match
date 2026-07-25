@@ -267,7 +267,7 @@
         const len = Math.hypot(dx, dy);
         const ux = dx / len;
         const uy = dy / len;
-        const pad = 20;
+        const pad = 21;
         const key = [a, b].sort().join("|");
         const cls = pathEdges.has(key) ? "edge-line on-path" : (rangeSet.has(a) && rangeSet.has(b) ? "edge-line in-range" : "edge-line");
         svg.appendChild(el("line", {x1: x1 + ux * pad, y1: y1 + uy * pad, x2: x2 - ux * pad, y2: y2 - uy * pad, class: cls}));
