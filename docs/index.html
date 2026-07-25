@@ -4,27 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ride Matching Engine</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111316'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%23a3e635'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%2322d3ee'/%3E%3Cpath d='M13.8 18.2L18.2 13.8' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f7f3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%232c5baf'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%231f7a5c'/%3E%3Cpath d='M13.8 18.2L18.2 13.8' stroke='%231f7a5c' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #111316;
-      --paper: #181c21;
-      --ink: #eef2f6;
-      --muted: #8f9cad;
-      --line: #272e38;
-      --accent: #22d3ee;
-      --accent-soft: rgba(34, 211, 238, 0.14);
-      --rider: #a3e635;
-      --rider-soft: rgba(163, 230, 53, 0.14);
-      --edge: #384352;
+      --bg: #f5f7f3;
+      --paper: #ffffff;
+      --ink: #1e2b23;
+      --muted: #617066;
+      --line: #dbe4db;
+      --accent: #1f7a5c;
+      --accent-soft: #e6f3ec;
+      --rider: #2c5baf;
+      --rider-soft: #eaf1fc;
+      --edge: #c4d2c8;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "DM Sans", sans-serif; background: radial-gradient(900px 420px at 85% -10%, rgba(34, 211, 238, 0.08), transparent 60%) no-repeat, var(--bg); color: var(--ink); }
+    body { margin: 0; font-family: "DM Sans", sans-serif; background: var(--bg); color: var(--ink); }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 30px 22px 44px; }
-    .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
     h1 { margin: 8px 0 8px; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; }
     .lead { margin: 0; color: var(--muted); max-width: 740px; font-size: 16px; line-height: 1.6; }
     .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
@@ -33,19 +33,19 @@
     .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; overflow-x: auto; }
     .card h2 { margin: 0 0 4px; font-size: 18px; }
     .card .sub { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .map-wrap { background: linear-gradient(180deg, #13171c, #0f1216); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .map-wrap { background: linear-gradient(180deg, #fbfdfa, #f1f6f2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     svg { display: block; width: 100%; height: auto; }
     .edge-line { stroke: var(--edge); stroke-width: 2; }
-    .edge-line.in-range { stroke: #3a6b78; stroke-width: 2.5; }
+    .edge-line.in-range { stroke: #9dc4b2; stroke-width: 2.5; }
     .edge-line.on-path { stroke: var(--accent); stroke-width: 3.5; }
-    .edge-weight { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #cbd5e1; }
-    .edge-weight rect { fill: #151a20; stroke: #2c3542; rx: 4; }
-    .zone-dot { fill: #1e242c; stroke: #526072; stroke-width: 2; }
-    .zone-dot.in-range { fill: #152b31; stroke: var(--accent); }
+    .edge-weight { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #73867a; }
+    .edge-weight rect { fill: #f7faf7; stroke: #e3ebe4; rx: 4; }
+    .zone-dot { fill: #ffffff; stroke: #96aa9d; stroke-width: 2; }
+    .zone-dot.in-range { fill: #f3faf6; stroke: var(--accent); }
     .zone-dot.on-path { fill: var(--accent); stroke: var(--accent); }
     .zone-dot.rider-dot { fill: var(--rider); stroke: var(--rider); }
     .zone-label { font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink); }
-    .zone-label.light { fill: #0d1114; }
+    .zone-label.light { fill: #ffffff; }
     .zone-tag { font-family: "IBM Plex Mono", monospace; font-size: 9px; fill: var(--muted); }
     .zone-node { cursor: pointer; }
     .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
@@ -54,11 +54,11 @@
     th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
     th { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
     .num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
-    .rank { width: 26px; height: 26px; border-radius: 7px; background: #232a33; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: var(--muted); }
-    .rank.top { background: var(--accent); color: #0d1114; }
+    .rank { width: 26px; height: 26px; border-radius: 7px; background: #f0f4f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: var(--muted); }
+    .rank.top { background: var(--accent); color: #fff; }
     .status { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .status.pick { background: var(--accent-soft); color: var(--accent); }
-    .result { margin-top: 14px; padding: 12px 14px; background: var(--accent-soft); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 10px; font-size: 13px; line-height: 1.6; }
+    .result { margin-top: 14px; padding: 12px 14px; background: var(--accent-soft); border: 1px solid #cfe5d8; border-radius: 10px; font-size: 13px; line-height: 1.6; }
     .steps { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.85; font-size: 13px; }
     .steps strong { color: var(--ink); }
     .mono { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
@@ -90,7 +90,7 @@
         <div class="legend">
           <span><span class="dot" style="background:var(--rider);"></span>Rider zone</span>
           <span><span class="dot" style="background:var(--accent);"></span>Shortest route</span>
-          <span><span class="dot" style="background:#1e242c;border:2px solid #526072;"></span>Other zone</span>
+          <span><span class="dot" style="background:#ffffff;border:2px solid #96aa9d;"></span>Other zone</span>
         </div>
       </div>
 
@@ -293,7 +293,7 @@
         g.appendChild(el("text", {x: x, y: y + 4, "text-anchor": "middle", class: isRider || onPath ? "zone-label light" : "zone-label"}, zone[0]));
         g.appendChild(el("text", {x: x, y: y + 35, "text-anchor": "middle", class: "zone-tag"}, zone));
         if (zone === bestZone && !isRider) {
-          g.appendChild(el("circle", {cx: x, cy: y, r: 26, fill: "none", stroke: "#22d3ee", "stroke-opacity": "0.35", "stroke-width": "3"}));
+          g.appendChild(el("circle", {cx: x, cy: y, r: 26, fill: "none", stroke: "#1f7a5c", "stroke-opacity": "0.35", "stroke-width": "3"}));
         }
         g.addEventListener("click", () => render(zone));
         svg.appendChild(g);
